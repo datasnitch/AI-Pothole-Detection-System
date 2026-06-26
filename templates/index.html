@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Pothole Detection System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(rgba(15,23,42,.82),rgba(15,23,42,.82)),
+url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80");
+
+background-size:cover;
+background-position:center;
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+
+}
+
+.container{
+
+width:620px;
+background:rgba(255,255,255,.96);
+backdrop-filter:blur(15px);
+
+border-radius:22px;
+padding:45px;
+
+box-shadow:0 25px 50px rgba(0,0,0,.35);
+
+animation:fade .8s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+.logo{
+
+width:85px;
+height:85px;
+
+margin:auto;
+
+border-radius:50%;
+
+background:#2563eb;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+color:white;
+font-size:38px;
+
+margin-bottom:20px;
+
+box-shadow:0 10px 25px rgba(37,99,235,.4);
+
+}
+
+h1{
+
+text-align:center;
+font-size:34px;
+font-weight:700;
+color:#0f172a;
+
+}
+
+.subtitle{
+
+text-align:center;
+color:#64748b;
+margin-top:10px;
+margin-bottom:35px;
+line-height:1.6;
+
+}
+
+.upload-box{
+
+border:2px dashed #3b82f6;
+border-radius:18px;
+
+padding:35px;
+
+background:#eff6ff;
+
+transition:.35s;
+
+cursor:pointer;
+
+text-align:center;
+
+}
+
+.upload-box:hover{
+
+background:#dbeafe;
+
+transform:translateY(-4px);
+
+}
+
+.upload-icon{
+
+font-size:52px;
+color:#2563eb;
+
+margin-bottom:15px;
+
+}
+
+.upload-title{
+
+font-size:20px;
+font-weight:600;
+margin-bottom:8px;
+
+}
+
+.upload-sub{
+
+color:#64748b;
+margin-bottom:20px;
+
+}
+
+input[type=file]{
+
+font-size:16px;
+
+}
+
+button{
+
+border:none;
+cursor:pointer;
+transition:.35s;
+
+}
+
+.location-btn{
+
+margin-top:28px;
+
+width:100%;
+
+padding:15px;
+
+border-radius:12px;
+
+background:linear-gradient(135deg,#2563eb,#1d4ed8);
+
+color:white;
+
+font-size:18px;
+font-weight:600;
+
+}
+
+.location-btn:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 10px 20px rgba(37,99,235,.35);
+
+}
+
+.detect-btn{
+
+margin-top:25px;
+
+width:100%;
+
+padding:18px;
+
+border-radius:12px;
+
+background:linear-gradient(135deg,#10b981,#059669);
+
+color:white;
+
+font-size:20px;
+
+font-weight:600;
+
+}
+
+.detect-btn:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 10px 20px rgba(16,185,129,.35);
+
+}
+
+.status{
+
+margin-top:22px;
+
+padding:18px;
+
+background:#f8fafc;
+
+border-left:6px solid #2563eb;
+
+border-radius:12px;
+
+font-size:15px;
+
+text-align:left;
+
+line-height:1.8;
+
+}
+
+.features{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-top:35px;
+
+}
+
+.feature{
+
+width:31%;
+
+background:#f8fafc;
+
+padding:18px;
+
+border-radius:15px;
+
+text-align:center;
+
+transition:.3s;
+
+}
+
+.feature:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.feature i{
+
+font-size:30px;
+
+color:#2563eb;
+
+margin-bottom:12px;
+
+}
+
+.feature h3{
+
+font-size:16px;
+
+margin-bottom:5px;
+
+}
+
+.feature p{
+
+font-size:13px;
+
+color:#64748b;
+
+}
+
+.footer{
+
+margin-top:35px;
+
+text-align:center;
+
+color:#64748b;
+
+font-size:14px;
+
+line-height:1.7;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+
+<i class="fa-solid fa-road"></i>
+
+</div>
+
+<h1>AI Pothole Detection</h1>
+
+<p class="subtitle">
+
+Detect road potholes using YOLOv8 and automatically capture the live GPS location for reporting.
+
+</p>
+
+<form action="/predict" method="POST" enctype="multipart/form-data">
+
+<div class="upload-box">
+
+<div class="upload-icon">
+
+<i class="fa-solid fa-cloud-arrow-up"></i>
+
+</div>
+
+<div class="upload-title">
+
+Upload Road Image
+
+</div>
+
+<div class="upload-sub">
+
+Supported: JPG, PNG, JPEG
+
+</div>
+
+<input type="file" name="image" accept="image/*" required>
+
+</div>
+
+<input type="hidden" id="latitude" name="latitude">
+<input type="hidden" id="longitude" name="longitude">
+
+<button type="button" class="location-btn" onclick="getLocation()">
+
+<i class="fa-solid fa-location-dot"></i>
+
+Use Current Location
+
+</button>
+
+<div id="status" class="status">
+
+<b>Status:</b> Waiting for GPS location...
+
+</div>
+
+<button type="submit" class="detect-btn">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Detect Pothole
+
+</button>
+
+</form>
+
+<div class="features">
+
+<div class="feature">
+
+<i class="fa-solid fa-robot"></i>
+
+<h3>YOLOv8 AI</h3>
+
+<p>Deep Learning Detection</p>
+
+</div>
+
+<div class="feature">
+
+<i class="fa-solid fa-location-dot"></i>
+
+<h3>GPS</h3>
+
+<p>Live Coordinates</p>
+
+</div>
+
+<div class="feature">
+
+<i class="fa-solid fa-map-location-dot"></i>
+
+<h3>Google Maps</h3>
+
+<p>Instant Navigation</p>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+
+MIT World Peace University • AIML Project
+
+</div>
+
+</div>
+
+<script>
+
+function getLocation(){
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(
+
+function(position){
+
+document.getElementById("latitude").value=position.coords.latitude;
+
+document.getElementById("longitude").value=position.coords.longitude;
+
+document.getElementById("status").innerHTML=
+
+"<b>✅ GPS Captured Successfully</b><br><br>"+
+
+"<b>Latitude :</b> "+position.coords.latitude+"<br>"+
+
+"<b>Longitude :</b> "+position.coords.longitude;
+
+},
+
+function(){
+
+alert("Please allow location access.");
+
+}
+
+);
+
+}
+
+else{
+
+alert("Geolocation not supported.");
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
+

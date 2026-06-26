@@ -1,0 +1,20 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# YOLO outputs
+runs/
+
+# Temporary uploaded/generated images
+static/uploads/
+static/results/
+
+# Environment
+.env

@@ -1,0 +1,9 @@
+Detection Result
+Total Potholes Detected: {{ count }}
+Severity
+	•	{% for s in severity %}
+	•	{{ s }}
+	•	{% endfor %}
+ 
+
+Upload Another Image
