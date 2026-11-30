@@ -1,21 +1,54 @@
-# Dataset
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Flask / local instance data
+instance/
+.webassets-cache/
+
+# User uploads and generated inference results
+static/uploads/*
+!static/uploads/.gitkeep
+static/results/*
+!static/results/.gitkeep
+runs/
+
+# Python tooling and test artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Dataset exports are large; existing tracked dataset files remain tracked
+# until deliberately removed from Git history.
 dataset/
 datasets/
 
-# YOLO outputs
-runs/
-
-# Uploaded images
-static/uploads/
-static/results/
-
-# Python
-venv/
-__pycache__/
-*.pyc
-
-# macOS
-.DS_Store
-
-# VS Code
+# IDE and operating system files
 .vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Model training artifacts (keep the committed inference weights in model/)
+*.onnx
+*.engine
