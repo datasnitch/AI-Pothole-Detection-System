@@ -1,495 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>AI Pothole Detection System</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-}
-
-body{
-
-background:
-linear-gradient(rgba(15,23,42,.82),rgba(15,23,42,.82)),
-url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80");
-
-background-size:cover;
-background-position:center;
-min-height:100vh;
-
-display:flex;
-justify-content:center;
-align-items:center;
-padding:30px;
-
-}
-
-.container{
-
-width:620px;
-background:rgba(255,255,255,.96);
-backdrop-filter:blur(15px);
-
-border-radius:22px;
-padding:45px;
-
-box-shadow:0 25px 50px rgba(0,0,0,.35);
-
-animation:fade .8s;
-
-}
-
-@keyframes fade{
-
-from{
-
-opacity:0;
-transform:translateY(30px);
-
-}
-
-to{
-
-opacity:1;
-transform:translateY(0);
-
-}
-
-}
-
-.logo{
-
-width:85px;
-height:85px;
-
-margin:auto;
-
-border-radius:50%;
-
-background:#2563eb;
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-color:white;
-font-size:38px;
-
-margin-bottom:20px;
-
-box-shadow:0 10px 25px rgba(37,99,235,.4);
-
-}
-
-h1{
-
-text-align:center;
-font-size:34px;
-font-weight:700;
-color:#0f172a;
-
-}
-
-.subtitle{
-
-text-align:center;
-color:#64748b;
-margin-top:10px;
-margin-bottom:35px;
-line-height:1.6;
-
-}
-
-.upload-box{
-
-border:2px dashed #3b82f6;
-border-radius:18px;
-
-padding:35px;
-
-background:#eff6ff;
-
-transition:.35s;
-
-cursor:pointer;
-
-text-align:center;
-
-}
-
-.upload-box:hover{
-
-background:#dbeafe;
-
-transform:translateY(-4px);
-
-}
-
-.upload-icon{
-
-font-size:52px;
-color:#2563eb;
-
-margin-bottom:15px;
-
-}
-
-.upload-title{
-
-font-size:20px;
-font-weight:600;
-margin-bottom:8px;
-
-}
-
-.upload-sub{
-
-color:#64748b;
-margin-bottom:20px;
-
-}
-
-input[type=file]{
-
-font-size:16px;
-
-}
-
-button{
-
-border:none;
-cursor:pointer;
-transition:.35s;
-
-}
-
-.location-btn{
-
-margin-top:28px;
-
-width:100%;
-
-padding:15px;
-
-border-radius:12px;
-
-background:linear-gradient(135deg,#2563eb,#1d4ed8);
-
-color:white;
-
-font-size:18px;
-font-weight:600;
-
-}
-
-.location-btn:hover{
-
-transform:translateY(-3px);
-
-box-shadow:0 10px 20px rgba(37,99,235,.35);
-
-}
-
-.detect-btn{
-
-margin-top:25px;
-
-width:100%;
-
-padding:18px;
-
-border-radius:12px;
-
-background:linear-gradient(135deg,#10b981,#059669);
-
-color:white;
-
-font-size:20px;
-
-font-weight:600;
-
-}
-
-.detect-btn:hover{
-
-transform:translateY(-3px);
-
-box-shadow:0 10px 20px rgba(16,185,129,.35);
-
-}
-
-.status{
-
-margin-top:22px;
-
-padding:18px;
-
-background:#f8fafc;
-
-border-left:6px solid #2563eb;
-
-border-radius:12px;
-
-font-size:15px;
-
-text-align:left;
-
-line-height:1.8;
-
-}
-
-.features{
-
-display:flex;
-
-justify-content:space-between;
-
-margin-top:35px;
-
-}
-
-.feature{
-
-width:31%;
-
-background:#f8fafc;
-
-padding:18px;
-
-border-radius:15px;
-
-text-align:center;
-
-transition:.3s;
-
-}
-
-.feature:hover{
-
-transform:translateY(-5px);
-
-box-shadow:0 8px 20px rgba(0,0,0,.08);
-
-}
-
-.feature i{
-
-font-size:30px;
-
-color:#2563eb;
-
-margin-bottom:12px;
-
-}
-
-.feature h3{
-
-font-size:16px;
-
-margin-bottom:5px;
-
-}
-
-.feature p{
-
-font-size:13px;
-
-color:#64748b;
-
-}
-
-.footer{
-
-margin-top:35px;
-
-text-align:center;
-
-color:#64748b;
-
-font-size:14px;
-
-line-height:1.7;
-
-}
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081225">
+  <meta name="description" content="Detect and review road damage in images using a YOLOv8 computer vision model.">
+  <title>RoadSight AI | Pothole Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111f;
+      --panel: rgba(13, 28, 49, .88);
+      --panel-strong: #10243d;
+      --line: rgba(148, 180, 215, .18);
+      --text: #eef6ff;
+      --muted: #9db1c9;
+      --blue: #4c9aff;
+      --cyan: #36d6e7;
+      --green: #40d6a2;
+      --danger: #ff7585;
+      --shadow: 0 28px 80px rgba(0, 0, 0, .35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 36px 18px;
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(44, 116, 214, .22), transparent 30rem),
+        radial-gradient(circle at 88% 18%, rgba(28, 190, 197, .13), transparent 28rem),
+        linear-gradient(145deg, #050b15 0%, #0a1729 52%, #081321 100%);
+    }
+    .page { width: min(100%, 960px); margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 44px; height: 44px;
+      border: 1px solid rgba(54, 214, 231, .35); border-radius: 14px;
+      color: var(--cyan); background: rgba(54, 214, 231, .10);
+      box-shadow: 0 0 28px rgba(54, 214, 231, .10);
+    }
+    .brand-name { font: 700 17px "Space Grotesk", sans-serif; letter-spacing: .02em; }
+    .brand-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .top-tag {
+      padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px;
+      color: #b9d2ed; background: rgba(255,255,255,.035); font-size: 12px;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .hero { margin: 0 0 24px; text-align: center; }
+    .eyebrow { color: var(--cyan); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1 {
+      margin: 12px 0 10px; font: 700 clamp(32px, 5vw, 48px)/1.08 "Space Grotesk", sans-serif;
+      letter-spacing: -.04em;
+    }
+    .hero p { max-width: 650px; margin: 0 auto; color: var(--muted); line-height: 1.7; font-size: 15px; }
+    .main-card {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 26px;
+      background: var(--panel); box-shadow: var(--shadow); backdrop-filter: blur(18px);
+    }
+    .card-head { padding: 24px 28px; border-bottom: 1px solid var(--line); }
+    .card-head h2 { margin: 0; font: 600 19px "Space Grotesk", sans-serif; }
+    .card-head p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .form-body { padding: 28px; }
+    .upload-zone {
+      display: flex; min-height: 220px; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; padding: 28px; border: 1.5px dashed rgba(76, 154, 255, .55);
+      border-radius: 20px; background: linear-gradient(145deg, rgba(76,154,255,.10), rgba(54,214,231,.045));
+      text-align: center; cursor: pointer; transition: border-color .2s, background .2s, transform .2s;
+    }
+    .upload-zone:hover, .upload-zone.dragover {
+      transform: translateY(-2px); border-color: var(--cyan);
+      background: linear-gradient(145deg, rgba(76,154,255,.17), rgba(54,214,231,.10));
+    }
+    .upload-icon {
+      display: grid; place-items: center; width: 62px; height: 62px; border-radius: 19px;
+      color: var(--cyan); background: rgba(54,214,231,.12); font-size: 25px;
+    }
+    .upload-title { font: 600 18px "Space Grotesk", sans-serif; }
+    .upload-hint { color: var(--muted); font-size: 13px; }
+    .file-name { display: none; color: #b8f5ed; font-size: 13px; overflow-wrap: anywhere; }
+    #image-preview { display: none; max-width: min(100%, 300px); max-height: 190px; border: 1px solid var(--line); border-radius: 12px; object-fit: contain; }
+    #image { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+    .location-panel {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      grid-column: 1 / -1; padding: 18px; border: 1px solid var(--line); border-radius: 17px;
+      background: rgba(255,255,255,.025);
+    }
+    .location-copy { display: flex; align-items: flex-start; gap: 13px; }
+    .location-icon { color: var(--cyan); font-size: 19px; margin-top: 2px; }
+    .location-title { font-weight: 700; font-size: 14px; }
+    .location-status { color: var(--muted); font-size: 12px; line-height: 1.55; margin-top: 4px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 44px; padding: 0 17px; border: 1px solid transparent;
+      border-radius: 12px; color: #07111f; background: linear-gradient(110deg, var(--cyan), #73e7d2);
+      font: 700 13px "DM Sans", sans-serif; white-space: nowrap; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(54,214,231,.13); transition: transform .2s, filter .2s;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .button:disabled { opacity: .65; cursor: wait; transform: none; }
+    .submit-button { width: 100%; min-height: 54px; margin-top: 20px; color: white; background: linear-gradient(110deg, #2563eb, #147fbd); font-size: 15px; }
+    .submit-button:hover { box-shadow: 0 12px 30px rgba(37,99,235,.25); }
+    .error {
+      margin-bottom: 20px; padding: 14px 16px; border: 1px solid rgba(255,117,133,.35);
+      border-radius: 13px; color: #ffd1d7; background: rgba(255,117,133,.09); font-size: 13px; line-height: 1.55;
+    }
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 28px 28px; }
+    .info-item { padding: 15px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.025); }
+    .info-item i { color: var(--cyan); font-size: 16px; }
+    .info-item strong { display: block; margin-top: 9px; font-size: 13px; }
+    .info-item span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .footnote { margin: 18px 0 0; color: #8198b3; text-align: center; font-size: 12px; line-height: 1.6; }
+    @media (max-width: 650px) {
+      body { padding: 22px 12px; }
+      .top-tag { display: none; }
+      .card-head, .form-body { padding: 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .location-panel { align-items: flex-start; flex-direction: column; }
+      .info-grid { grid-template-columns: 1fr; padding: 0 20px 20px; }
+      .upload-zone { min-height: 190px; }
+    }
+  </style>
 </head>
-
 <body>
-
-<div class="container">
-
-<div class="logo">
-
-<i class="fa-solid fa-road"></i>
-
-</div>
-
-<h1>AI Pothole Detection</h1>
-
-<p class="subtitle">
-
-Detect road potholes using YOLOv8 and automatically capture the live GPS location for reporting.
-
-</p>
-
-<form action="/predict" method="POST" enctype="multipart/form-data">
-
-<div class="upload-box">
-
-<div class="upload-icon">
-
-<i class="fa-solid fa-cloud-arrow-up"></i>
-
-</div>
-
-<div class="upload-title">
-
-Upload Road Image
-
-</div>
-
-<div class="upload-sub">
-
-Supported: JPG, PNG, JPEG
-
-</div>
-
-<input type="file" name="image" accept="image/*" required>
-
-</div>
-
-<input type="hidden" id="latitude" name="latitude">
-<input type="hidden" id="longitude" name="longitude">
-
-<button type="button" class="location-btn" onclick="getLocation()">
-
-<i class="fa-solid fa-location-dot"></i>
-
-Use Current Location
-
-</button>
-
-<div id="status" class="status">
-
-<b>Status:</b> Waiting for GPS location...
-
-</div>
-
-<button type="submit" class="detect-btn">
-
-<i class="fa-solid fa-magnifying-glass"></i>
-
-Detect Pothole
-
-</button>
-
-</form>
-
-<div class="features">
-
-<div class="feature">
-
-<i class="fa-solid fa-robot"></i>
-
-<h3>YOLOv8 AI</h3>
-
-<p>Deep Learning Detection</p>
-
-</div>
-
-<div class="feature">
-
-<i class="fa-solid fa-location-dot"></i>
-
-<h3>GPS</h3>
-
-<p>Live Coordinates</p>
-
-</div>
-
-<div class="feature">
-
-<i class="fa-solid fa-map-location-dot"></i>
-
-<h3>Google Maps</h3>
-
-<p>Instant Navigation</p>
-
-</div>
-
-</div>
-
-<div class="footer">
-
-
-MIT World Peace University • AIML Project
-
-</div>
-
-</div>
-
-<script>
-
-function getLocation(){
-
-if(navigator.geolocation){
-
-navigator.geolocation.getCurrentPosition(
-
-function(position){
-
-document.getElementById("latitude").value=position.coords.latitude;
-
-document.getElementById("longitude").value=position.coords.longitude;
-
-document.getElementById("status").innerHTML=
-
-"<b>✅ GPS Captured Successfully</b><br><br>"+
-
-"<b>Latitude :</b> "+position.coords.latitude+"<br>"+
-
-"<b>Longitude :</b> "+position.coords.longitude;
-
-},
-
-function(){
-
-alert("Please allow location access.");
-
-}
-
-);
-
-}
-
-else{
-
-alert("Geolocation not supported.");
-
-}
-
-}
-
-</script>
-
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><i class="fa-solid fa-road"></i></div>
+        <div>
+          <div class="brand-name">ROADSIGHT AI</div>
+          <div class="brand-sub">Computer Vision for Road Safety</div>
+        </div>
+      </div>
+      <div class="top-tag"><i class="fa-solid fa-microchip"></i>&nbsp; YOLOv8 Detection</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Road damage intelligence</div>
+      <h1>See the road.<br><span style="color:#36d6e7">Spot the damage.</span></h1>
+      <p>Upload a road image to identify supported road-surface classes with a trained YOLOv8 model. Optionally attach your current location to the result.</p>
+    </section>
+
+    <section class="main-card">
+      <div class="card-head">
+        <h2><i class="fa-solid fa-image" style="color:#36d6e7;margin-right:8px"></i>Start an inspection</h2>
+        <p>Select a clear JPG, PNG or WebP image containing a road scene.</p>
+      </div>
+
+      <form class="form-body" action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data" id="detection-form">
+        {% if error %}
+          <div class="error" role="alert"><i class="fa-solid fa-circle-exclamation"></i>&nbsp; {{ error }}</div>
+        {% endif %}
+
+        <label class="upload-zone" id="upload-zone" for="image">
+          <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+          <div class="upload-title">Choose or drop a road image</div>
+          <div class="upload-hint">JPG, JPEG, PNG or WebP · Maximum {{ max_upload_mb }} MB</div>
+          <div class="file-name" id="file-name"></div>
+          <img id="image-preview" alt="Selected road image preview">
+        </label>
+        <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+
+        <div class="form-grid">
+          <div class="location-panel">
+            <div class="location-copy">
+              <i class="fa-solid fa-location-crosshairs location-icon"></i>
+              <div>
+                <div class="location-title">Attach current location <span style="color:#8198b3;font-weight:400">(optional)</span></div>
+                <div class="location-status" id="location-status" role="status">Location not added. You can continue without GPS.</div>
+              </div>
+            </div>
+            <button class="button" type="button" id="location-button" onclick="getLocation()">
+              <i class="fa-solid fa-crosshairs"></i> Get location
+            </button>
+          </div>
+        </div>
+
+        <input type="hidden" id="latitude" name="latitude">
+        <input type="hidden" id="longitude" name="longitude">
+
+        <button class="button submit-button" type="submit" id="submit-button">
+          <i class="fa-solid fa-magnifying-glass-chart"></i>
+          <span id="submit-label">Run pothole detection</span>
+        </button>
+      </form>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <i class="fa-solid fa-brain"></i>
+          <strong>YOLOv8 model</strong>
+          <span>Object detection using the repository's trained weights.</span>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-tags"></i>
+          <strong>Three classes</strong>
+          <span>Drain Hole, Pothole and Sewer Cover.</span>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <strong>Optional GPS</strong>
+          <span>Attach coordinates and view them on Google Maps.</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="footnote">MIT World Peace University · Academic Computer Vision Project<br>Severity and repair-priority indicators are illustrative heuristics, not certified road-safety assessments.</p>
+  </main>
+
+  <script>
+    const imageInput = document.getElementById("image");
+    const uploadZone = document.getElementById("upload-zone");
+    const fileName = document.getElementById("file-name");
+    const preview = document.getElementById("image-preview");
+    const locationStatus = document.getElementById("location-status");
+    const locationButton = document.getElementById("location-button");
+    const submitButton = document.getElementById("submit-button");
+    const submitLabel = document.getElementById("submit-label");
+
+    imageInput.addEventListener("change", showSelectedImage);
+
+    function showSelectedImage() {
+      const file = imageInput.files && imageInput.files[0];
+      if (!file) {
+        fileName.style.display = "none";
+        preview.style.display = "none";
+        preview.removeAttribute("src");
+        return;
+      }
+
+      fileName.textContent = file.name;
+      fileName.style.display = "block";
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = "block";
+    }
+
+    ["dragenter", "dragover"].forEach(function (eventName) {
+      uploadZone.addEventListener(eventName, function (event) {
+        event.preventDefault();
+        uploadZone.classList.add("dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach(function (eventName) {
+      uploadZone.addEventListener(eventName, function (event) {
+        event.preventDefault();
+        uploadZone.classList.remove("dragover");
+      });
+    });
+
+    uploadZone.addEventListener("drop", function (event) {
+      const files = event.dataTransfer && event.dataTransfer.files;
+      if (files && files.length) {
+        imageInput.files = files;
+        showSelectedImage();
+      }
+    });
+
+    function getLocation() {
+      if (!navigator.geolocation) {
+        locationStatus.textContent = "Geolocation is not supported by this browser.";
+        return;
+      }
+
+      locationButton.disabled = true;
+      locationStatus.textContent = "Requesting location permission…";
+
+      navigator.geolocation.getCurrentPosition(
+        function (position) {
+          document.getElementById("latitude").value = position.coords.latitude;
+          document.getElementById("longitude").value = position.coords.longitude;
+          locationStatus.textContent =
+            "Location attached: " +
+            position.coords.latitude.toFixed(6) + ", " +
+            position.coords.longitude.toFixed(6);
+          locationButton.innerHTML = '<i class="fa-solid fa-check"></i> Location added';
+          locationButton.disabled = false;
+        },
+        function (error) {
+          const messages = {
+            1: "Location permission was denied. You can continue without GPS.",
+            2: "Your location is currently unavailable. You can continue without GPS.",
+            3: "Location request timed out. Please try again or continue without GPS."
+          };
+          locationStatus.textContent = messages[error.code] || "Could not get location.";
+          locationButton.innerHTML = '<i class="fa-solid fa-crosshairs"></i> Try again';
+          locationButton.disabled = false;
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+      );
+    }
+
+    document.getElementById("detection-form").addEventListener("submit", function (event) {
+      if (!imageInput.files || !imageInput.files.length) {
+        event.preventDefault();
+        locationStatus.textContent = "Please choose an image before starting detection.";
+        imageInput.focus();
+        return;
+      }
+      submitButton.disabled = true;
+      submitLabel.textContent = "Processing image…";
+      submitButton.querySelector("i").className = "fa-solid fa-spinner fa-spin";
+    });
+  </script>
 </body>
-
 </html>
-
