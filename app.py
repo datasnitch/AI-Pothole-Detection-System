@@ -212,7 +212,7 @@ def predict():
         try:
             with Image.open(upload_path) as image:
                 image.verify()
-        except (UnidentifiedImageError, OSError, ValueError) as exc:
+        except (UnidentifiedImageError, OSError, ValueError):
             return render_home("The uploaded file is not a valid supported image.", 400)
 
         model = get_model()
